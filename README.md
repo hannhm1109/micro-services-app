@@ -1,122 +1,100 @@
-# Application Microservices - Gestion de Factures
+# Application Microservices avec Chatbot IA
 
-## Description
-Application basée sur une architecture microservices permettant de gérer les factures contenant des produits et appartenant à un client.
+Application e-commerce basée sur une architecture microservices avec chatbot intelligent intégré.
 
 ## Architecture
 
 ### Services développés
-1. **customer-service** (port 8081) - Gestion des clients
-2. **inventory-service** (port 8082) - Gestion des produits
-3. **billing-service** (port 8083) - Gestion des factures avec OpenFeign
-4. **gateway-service** (port 8888) - Spring Cloud Gateway avec routage dynamique
-5. **discovery-service** (port 8761) - Eureka Discovery Service
-6. **config-service** (port 9999) - Service de configuration centralisée
 
-### Technologies utilisées
-- Spring Boot 3.3.5
-- Spring Cloud (Gateway, Config, Eureka)
-- Spring Data JPA & REST
+1. **customer-service** (port 8081) - Gestion des clients
+2. **inventory-service** (port 8082) - Gestion des produits  
+3. **billing-service** (port 8083) - Gestion des factures
+4. **gateway-service** (port 8888) - API Gateway
+5. **discovery-service** (port 8761) - Eureka Server
+6. **config-service** (port 9999) - Configuration centralisée
+7. **chatbot-service** (port 8084) - Chatbot IA avec RAG
+
+### Technologies
+
+- Spring Boot 3.3.5 / 3.5.7
+- Spring Cloud 2024.0.0
+- Spring AI 1.1.0-M4
+- OpenAI GPT-4
+- Eureka Discovery
+- Spring Cloud Gateway
 - OpenFeign
+- Telegram Bots API
 - H2 Database
-- Lombok
+
+## Chatbot Service - Fonctionnalités
+
+Le chatbot-service intègre :
+- Spring AI avec GPT-4
+- Système RAG pour réponses contextualisées
+- Accès aux microservices via OpenFeign
+- Bot Telegram interactif
+- Tools IA pour interroger les services
+
+### Exemples d'utilisation
+```
+User: Liste tous les clients
+Bot: [Interroge customer-service] Voici les clients : Mohamed, Imane, Yassine
+
+User: Produits disponibles ?
+Bot: [Interroge inventory-service] Liste des produits...
+
+User: Facture numéro 1 ?
+Bot: [Interroge billing-service] Détails de la facture #1...
+```
+
+## Démarrage
+
+### Ordre de lancement
+```bash
+# 1. Config Service
+cd config-service && mvn spring-boot:run
+
+# 2. Discovery Service  
+cd discovery-service && mvn spring-boot:run
+
+# 3. Gateway Service
+cd gateway-service && mvn spring-boot:run
+
+# 4. Business Services
+cd customer-service && mvn spring-boot:run
+cd inventory-service && mvn spring-boot:run
+cd billing-service && mvn spring-boot:run
+
+# 5. Chatbot Service
+cd chatbot-service && mvn spring-boot:run
+```
+
+### Vérification
+
+- Eureka Dashboard : `http://localhost:8761`
+- Gateway : `http://localhost:8888`
+- Chatbot API : `http://localhost:8084/chat?message=Hello`
 
 ## Configuration
 
-### Repository de configuration
-Les configurations des microservices sont externalisées dans un repository Git :
-- **URL** : https://github.com/hannhm1109/config-ecom-app
+Voir les fichiers `application.properties.example` dans chaque service.
 
-## Démarrage de l'application
+Clés API requises :
+- `OPENAI_API_KEY` pour le chatbot
+- `TELEGRAM_API_KEY` pour le bot Telegram
 
-### Ordre de démarrage (IMPORTANT !)
-1. **config-service** - Démarre en premier
-2. **discovery-service** - Eureka Server
-3. **gateway-service** - API Gateway
-4. **customer-service** - Service clients
-5. **inventory-service** - Service produits
-6. **billing-service** - Service factures
+## Repositories
 
-### URLs d'accès
+- Configuration : https://github.com/hannhm1109/config-ecom-app
+- Chatbot standalone : https://github.com/hannhm1109/chatbot-spring-ai
 
-#### Via Gateway (recommandé)
-```
-http://localhost:8888/CUSTOMER-SERVICE/customers
-http://localhost:8888/INVENTORY-SERVICE/products
-http://localhost:8888/BILLING-SERVICE/bills/1
-```
+## Travail réalisé
 
-#### Accès direct aux services
-```
-http://localhost:8081/customers
-http://localhost:8082/products
-http://localhost:8083/bills/1
-```
-
-#### Eureka Dashboard
-```
-http://localhost:8761
-```
-
-## Screenshots
-
-### Eureka Dashboard - Tous les services enregistrés
-![Eureka Dashboard](screenshots/eureka.png)
-
-### Customer Service via Gateway
-![Customers](screenshots/customers.png)
-
-### Inventory Service via Gateway
-![Products](screenshots/products.png)
-
-### Billing Service avec OpenFeign
-![Bills](screenshots/bills.png)
-
-### Services en cours d'exécution
-![Services Running](screenshots/services-running.png)
-
-## Fonctionnalités implémentées
-
-### ✅ customer-service
-- Gestion CRUD des clients
-- Endpoints REST générés automatiquement avec Spring Data REST
-- Configuration externalisée
-
-### ✅ inventory-service
-- Gestion CRUD des produits
-- Endpoints REST avec Spring Data REST
-
-### ✅ billing-service
-- Gestion des factures
-- Communication avec customer-service et inventory-service via **OpenFeign**
-- Récupération des données clients et produits de façon dynamique
-
-### ✅ gateway-service
-- Routage dynamique vers les microservices
-- Configuration automatique des routes via Eureka Discovery
-
-### ✅ discovery-service (Eureka)
-- Enregistrement automatique de tous les services
-- Service discovery pour la communication inter-services
-
-### ✅ config-service
-- Configuration centralisée pour tous les microservices
-- Synchronisation avec repository Git
-
-## Structure du projet
-```
-micro-services-app/
-├── billing-service/
-├── config-service/
-├── customer-service/
-├── discovery-service/
-├── gateway-service/
-├── inventory-service/
-├── screenshots/
-├── README.md
-├── pom.xml
-└── .gitignore
-```
+- TP1 : Architecture microservices complète
+- TP2 Partie 1 : Chatbot Telegram avec Spring AI
+- TP2 Partie 2 : Système RAG
+- TP2 Partie 3 : Intégration chatbot dans microservices
 
 ## Auteur
-**Hanane** - TP Architecture Microservices
+
+Hanane - ENSET
