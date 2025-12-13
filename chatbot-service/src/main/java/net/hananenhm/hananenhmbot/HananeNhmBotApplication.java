@@ -2,11 +2,13 @@ package net.hananenhm.hananenhmbot;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
+@EnableFeignClients
 public class HananeNhmBotApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(HananeNhmBotApplication.class, args);
+       SpringApplication.run(HananeNhmBotApplication.class, args);
     }
 }

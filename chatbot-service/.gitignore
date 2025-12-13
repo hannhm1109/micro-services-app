@@ -1,0 +1,19 @@
+# Application properties avec clés sensibles
+application.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Maven
+target/
+*.jar
+*.war
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

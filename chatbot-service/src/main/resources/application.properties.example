@@ -1,0 +1,6 @@
+spring.application.name=hananenhm-bot
+server.port=8080
+spring.ai.openai.api-key=${OPENAI_API_KEY}
+spring.ai.openai.chat.options.model=gpt-4o
+spring.ai.mcp.client.enabled=false
+telegram.api.key=${TELEGRAM_API_KEY}

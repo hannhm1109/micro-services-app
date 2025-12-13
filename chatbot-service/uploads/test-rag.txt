@@ -1,0 +1,4 @@
+Spring AI est un framework développé par Spring pour créer des applications intelligentes.
+Il permet d'intégrer facilement des modèles de langage comme OpenAI GPT-4 dans des applications Spring Boot.
+Le framework supporte le RAG (Retrieval Augmented Generation) qui permet de répondre aux questions en utilisant du contexte provenant de documents.
+Spring AI inclut également des fonctionnalités pour les embeddings, les vector stores et la gestion de mémoire conversationnelle.
